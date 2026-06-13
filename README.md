@@ -75,10 +75,4 @@ Arduino ADC 0-1023 → 0-150 N. Why quadratic? Because FSR is non-linear, and we
 
 PRs accepted. But if you want to add iOS support — buy me an iPhone for testing first.
 
-## License
 
-MIT — do whatever, but if you become a millionaire on this project, buy me a coffee.
-
----
-
-**Made with ❤️, sweat and blood, because Flutter + Android Gradle Plugin is pain.**
