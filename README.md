@@ -1,78 +1,31 @@
-# 💪 Finger Rehab
+# Finger Rehabilitation (Finger-rehabilitation)
 
-**Because hand therapists are expensive, but Arduino is not.**
+Mobile app + Arduino hardware for hand motor rehabilitation (Flutter)
 
-## What the hell is this
+Maintainer: Zhassulan Baimyshev — https://www.linkedin.com/in/zhassulan-baimyshev/
 
-Mobile app for hand motor rehabilitation after stroke/injury/just because your fingers don't listen. Connect 5 pressure sensors to Arduino, squeeze them like a gym — the app counts, builds charts, and gives recommendations.
+Summary
 
-## Why this is better than buying ready-made
+A Flutter mobile application that connects to an Arduino with pressure sensors (FSRs) over Bluetooth to provide rehabilitation exercises, session tracking, and charts.
 
-| Ready-made solution | This |
-|---------------------|------|
-| $5000 | $15 on AliExpress |
-| Proprietary software | Open source, do what you want |
-| Tied to a hospital | Works anywhere there's Bluetooth |
-| Boring 90s interface | Flutter + Material You, looks like 2026 |
+Highlights
 
-## Hardware
+- Hardware: Arduino Nano + HC-05 Bluetooth + 5x FSR sensors
+- App: Flutter (Android-first, BLE/classic BT limitations for iOS)
+- Data: SQLite for session history
 
-- **Arduino Nano** — the brain that reads sensors
-- **5x FSR 402** — sensitive skins you crush with fingers
-- **HC-05** — Bluetooth module that sends data to phone
-- **470Ω resistors** — because 10kΩ is for weaklings, we need real pressure
+How to run
 
-## Software
-
-- **Flutter 3.41** — because Xamarin is dead and React Native is for frontend devs
-- **Dart** — language you'll learn in a weekend if you know C#
-- **SQLite** — database that doesn't need a server
-- **fl_chart** — charts that look better than your Excel
-
-## How it works
-
-1. Pair HC-05 with your phone (PIN is 1234 btw)
-2. Open the app, hit "Connect"
-3. Squeeze sensors with fingers — see a colored hand that turns red from effort
-4. Finish session — saved to history
-5. View growth charts, get recommendations
-6. Repeat until fingers are made of steel
-
-## Installation
+1. Install Flutter.
+2. From project root:
 
 ```bash
-# Clone
-git clone https://github.com/USERNAME/finger-rehab.git
-
-# Dependencies
 flutter pub get
-
-# Run on phone
+dart run build_runner build
 flutter run
 ```
 
-## Architecture
+Notes
 
-```
-lib/
-├── models/          # Data, Newton calibration
-├── services/        # Bluetooth + SQLite
-├── screens/         # 4 screens: Connect, Train, History, Report
-└── widgets/         # Realistic hand (not circles, actual fingers)
-```
-
-## Calibration
-
-Arduino ADC 0-1023 → 0-150 N. Why quadratic? Because FSR is non-linear, and we want light touch to not give 1000 while strong pressure does.
-
-## Bugs & Features
-
-- **Bug**: iOS doesn't support classic Bluetooth. Fix: buy ESP32 with BLE or live with Android.
-- **Feature**: Crosstalk between fingers? Add 470Ω resistors and enjoy life.
-- **Feature**: Interface doesn't fit? SingleChildScrollView, baby.
-
-## Contributing
-
-PRs accepted. But if you want to add iOS support — buy me an iPhone for testing first.
-
-
+- iOS does not support classic Bluetooth modules like HC-05 — use BLE (ESP32) for iOS compatibility.
+- See `README.md` in repo for detailed walkthrough and hardware notes.
